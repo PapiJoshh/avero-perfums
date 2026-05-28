@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avero Perfums</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a84c;--gold-light:#e8d5a3;--gold-dark:#8a6e30;--black:#0a0a0a;--dark:#111111;--dark2:#1a1a1a;--dark3:#222222;--dark4:#2a2a2a;--gray:#555;--gray-light:#888;--white:#f5f0e8;--white2:#e8e0d0}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--gold-dark)}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 4rem;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-bottom:.5px solid rgba(201,168,76,.2)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}.logo span{font-style:italic;color:var(--white)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}.nav-links a{color:var(--white2);text-decoration:none;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;transition:color .3s}.nav-links a:hover{color:var(--gold)}
+.nav-actions{display:flex;gap:1rem;align-items:center}
+.cart-btn{background:none;border:.5px solid var(--gold);color:var(--gold);padding:.5rem 1.2rem;font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s;position:relative}.cart-btn:hover{background:var(--gold);color:var(--black)}
+.cart-count{position:absolute;top:-8px;right:-8px;background:var(--gold);color:var(--black);width:18px;height:18px;border-radius:50%;font-size:.65rem;font-weight:500;display:flex;align-items:center;justify-content:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 2rem 4rem;background:radial-gradient(ellipse at 50% 60%,rgba(201,168,76,.06) 0%,transparent 60%);position:relative}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(201,168,76,.02) 80px,rgba(201,168,76,.02) 81px)}
+.hero-eyebrow{font-size:.65rem;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:300;line-height:1.05;letter-spacing:.02em}.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:.85rem;letter-spacing:.15em;color:var(--gray-light);margin:1.5rem 0 3rem;max-width:420px;line-height:1.8;text-transform:uppercase}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:var(--gold);color:var(--black);border:none;padding:.9rem 2.5rem;font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s}.btn-primary:hover{background:var(--gold-light)}
+.btn-outline{background:none;border:.5px solid var(--gold);color:var(--gold);padding:.9rem 2.5rem;font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s}.btn-outline:hover{background:rgba(201,168,76,.1)}
+.divider{display:flex;align-items:center;gap:1.5rem;padding:0 4rem;margin:1rem 0}.divider-line{flex:1;height:.5px;background:linear-gradient(to right,transparent,rgba(201,168,76,.4),transparent)}.divider-icon{color:var(--gold);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
+section{padding:5rem 4rem}
+.section-header{text-align:center;margin-bottom:3.5rem}.section-eyebrow{font-size:.62rem;letter-spacing:.4em;color:var(--gold);text-transform:uppercase;margin-bottom:.8rem}.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300}.section-title em{font-style:italic;color:var(--gold)}
+#catalogo{background:var(--dark)}
+.filters{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.filter-btn{background:none;border:.5px solid var(--dark4);color:var(--gray-light);padding:.5rem 1.2rem;font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s}.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5px}
+.product-card{background:var(--dark2);position:relative;overflow:hidden;cursor:pointer;transition:transform .4s}.product-card:hover{transform:translateY(-4px)}.product-card:hover .product-overlay{opacity:1}
+.product-img-placeholder{width:100%;aspect-ratio:3/4;background:var(--dark3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+.perfume-icon{width:70px;height:110px;border:1px solid rgba(201,168,76,.3);position:relative}.perfume-icon::before{content:'';position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:18px;height:14px;border:1px solid rgba(201,168,76,.3);border-bottom:none}.perfume-icon::after{content:'';position:absolute;top:8px;left:8px;right:8px;bottom:8px;background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(201,168,76,.05))}
+.product-overlay{position:absolute;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.product-info{padding:1.2rem}.product-brand{font-size:.6rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:.3rem}.product-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;margin-bottom:.3rem}.product-notes{font-size:.7rem;color:var(--gray-light);margin-bottom:.8rem}
+.product-footer{display:flex;justify-content:space-between;align-items:center}.product-price{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold)}
+.add-cart{background:none;border:.5px solid var(--gold);color:var(--gold);padding:.4rem .9rem;font-family:'Jost',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s}.add-cart:hover{background:var(--gold);color:var(--black)}.add-cart:disabled{opacity:.4;cursor:not-allowed}
+.badge{position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--black);font-size:.6rem;letter-spacing:.15em;padding:.25rem .6rem;text-transform:uppercase;font-weight:500}
+.stock-out{position:absolute;top:1rem;right:1rem;background:#333;color:var(--gray-light);font-size:.6rem;letter-spacing:.1em;padding:.25rem .6rem;text-transform:uppercase}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:none}.cart-overlay.open{display:block}
+.cart-panel{position:fixed;right:0;top:0;bottom:0;width:420px;max-width:100vw;background:var(--dark2);z-index:2001;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;border-left:.5px solid rgba(201,168,76,.2)}.cart-panel.open{transform:translateX(0)}
+.cart-header{padding:1.5rem 2rem;border-bottom:.5px solid rgba(201,168,76,.15);display:flex;justify-content:space-between;align-items:center}.cart-header h2{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;letter-spacing:.1em}
+.close-btn{background:none;border:none;color:var(--gray-light);font-size:1.2rem;cursor:pointer;transition:color .2s}.close-btn:hover{color:var(--white)}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem 2rem;display:flex;flex-direction:column;gap:1rem}
+.cart-item{display:flex;gap:1rem;padding-bottom:1rem;border-bottom:.5px solid rgba(201,168,76,.1)}
+.cart-item-img{width:60px;height:80px;background:var(--dark3);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.cart-item-details{flex:1}.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:1rem;margin-bottom:.2rem}.cart-item-brand{font-size:.65rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.cart-item-row{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}.cart-item-price{color:var(--gold);font-size:.9rem}
+.qty-ctrl{display:flex;align-items:center;gap:.6rem}.qty-btn{background:none;border:.5px solid var(--dark4);color:var(--white);width:22px;height:22px;cursor:pointer;font-size:.8rem;transition:border-color .2s}.qty-btn:hover{border-color:var(--gold);color:var(--gold)}.qty-val{font-size:.85rem;min-width:16px;text-align:center}
+.remove-item{background:none;border:none;color:var(--gray);cursor:pointer;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;margin-top:.4rem}.remove-item:hover{color:#c0392b}
+.cart-empty{text-align:center;padding:3rem 0;color:var(--gray-light)}.cart-empty p{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:.5rem}
+.cart-footer{padding:1.5rem 2rem;border-top:.5px solid rgba(201,168,76,.15)}.cart-total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.2rem}.cart-total-label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray-light)}.cart-total-val{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold)}
+.checkout-btn{width:100%;padding:1rem;background:var(--gold);color:var(--black);border:none;font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:background .3s}.checkout-btn:hover{background:var(--gold-light)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:3000;display:none;align-items:center;justify-content:center;padding:2rem}.modal-overlay.open{display:flex}
+.modal{background:var(--dark2);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;border:.5px solid rgba(201,168,76,.2)}
+.modal-header{padding:1.5rem 2rem;border-bottom:.5px solid rgba(201,168,76,.15);display:flex;justify-content:space-between;align-items:center}.modal-header h2{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400}
+.modal-body{padding:2rem}
+.form-section{margin-bottom:1.8rem}.form-section-title{font-size:.65rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:.5px solid rgba(201,168,76,.15)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.form-group{margin-bottom:1rem}.form-group label{display:block;font-size:.68rem;letter-spacing:.15em;color:var(--gray-light);text-transform:uppercase;margin-bottom:.4rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--dark3);border:.5px solid var(--dark4);color:var(--white);padding:.7rem .9rem;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;transition:border-color .3s}.form-group input:focus,.form-group select:focus{border-color:var(--gold)}.form-group select{appearance:none;cursor:pointer}
+.order-summary{background:var(--dark3);padding:1.2rem;margin-bottom:1.5rem}.order-summary-item{display:flex;justify-content:space-between;font-size:.82rem;padding:.3rem 0;color:var(--gray-light)}.order-summary-item.total{color:var(--white);font-size:.95rem;padding-top:.7rem;margin-top:.5rem;border-top:.5px solid rgba(201,168,76,.2)}.order-summary-item.total span:last-child{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.1rem}
+.place-order-btn{width:100%;padding:1rem;background:var(--gold);color:var(--black);border:none;font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:background .3s}.place-order-btn:hover{background:var(--gold-light)}.place-order-btn:disabled{opacity:.5;cursor:not-allowed}
+.success-modal{text-align:center;padding:3rem 2rem}.success-icon{width:60px;height:60px;border:.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem}.success-icon::after{content:'✓';color:var(--gold);font-size:1.4rem}.success-modal h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;margin-bottom:.8rem}.success-modal p{color:var(--gray-light);font-size:.85rem;line-height:1.7}.order-number{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.2rem;display:block;margin:1rem 0}
+#pedidos{background:var(--black)}.orders-table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}thead tr{border-bottom:.5px solid rgba(201,168,76,.3)}th{font-size:.62rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;padding:.8rem 1rem;text-align:left;font-weight:400}td{padding:.9rem 1rem;font-size:.82rem;color:var(--white2);border-bottom:.5px solid rgba(255,255,255,.04)}tr:hover td{background:rgba(201,168,76,.03)}
+.status{display:inline-block;padding:.2rem .6rem;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase}
+.status.pendiente{background:rgba(201,168,76,.15);color:var(--gold)}.status.confirmado{background:rgba(41,182,246,.12);color:#64c8e8}.status.en_proceso{background:rgba(41,182,246,.15);color:#82d4f0}.status.enviado{background:rgba(150,150,250,.12);color:#a0a8f8}.status.entregado{background:rgba(39,160,100,.15);color:#4eca8b}.status.cancelado{background:rgba(220,50,50,.12);color:#e07070}
+#nosotros{background:var(--dark)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}.about-text .label{font-size:.62rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem}.about-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,2.8rem);font-weight:300;line-height:1.2;margin-bottom:1.5rem}.about-text p{color:var(--gray-light);font-size:.85rem;line-height:1.9;margin-bottom:1rem}.about-visual{display:grid;grid-template-columns:1fr 1fr;gap:1.5px}.about-tile{aspect-ratio:1;background:var(--dark3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:1.5rem;text-align:center}.about-tile-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--gold)}.about-tile-label{font-size:.62rem;letter-spacing:.2em;color:var(--gray-light);text-transform:uppercase}
+footer{background:var(--dark2);border-top:.5px solid rgba(201,168,76,.15);padding:3rem 4rem;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem}.footer-brand .logo{font-size:1.3rem;display:block;margin-bottom:.8rem}.footer-brand p{font-size:.78rem;color:var(--gray-light);line-height:1.8;max-width:240px}.footer-col h4{font-size:.62rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem}.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}.footer-col ul a{color:var(--gray-light);text-decoration:none;font-size:.78rem;transition:color .2s}.footer-col ul a:hover{color:var(--white)}.footer-bottom{background:var(--dark2);padding:1rem 4rem;border-top:.5px solid rgba(255,255,255,.05);text-align:center}.footer-bottom p{font-size:.68rem;color:var(--gray);letter-spacing:.1em}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark2);border:.5px solid rgba(201,168,76,.3);color:var(--white);padding:.8rem 2rem;font-size:.78rem;letter-spacing:.1em;z-index:9999;transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}.toast.show{transform:translateX(-50%) translateY(0)}.toast.error{border-color:rgba(220,80,80,.5);color:#e07070}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(201,168,76,.3);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;margin-right:8px;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}
+.loading-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:5000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem}.loading-overlay.show{display:flex}.loading-overlay .spinner{width:36px;height:36px;border-width:3px}.loading-overlay p{color:var(--gold);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase}
+@media(max-width:900px){nav{padding:1rem 1.5rem}.nav-links{display:none}section{padding:4rem 1.5rem}.about-grid{grid-template-columns:1fr;gap:2rem}footer{grid-template-columns:1fr;gap:2rem;padding:2rem 1.5rem}.footer-bottom{padding:1rem 1.5rem}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Avero <span>Perfums</span></div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#pedidos">Mis Pedidos</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="toggleCart()">
+      ✦ Carrito
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <p class="hero-eyebrow">Colección Exclusiva · 2025</p>
+  <h1>El arte de<br>la <em>fragancia</em></h1>
+  <p class="hero-sub">Perfumes únicos para momentos que perduran en la memoria</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="scrollTo('catalogo')">Explorar Catálogo</button>
+    <button class="btn-outline" onclick="scrollTo('nosotros')">Nuestra Historia</button>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-icon">✦ Avero Perfums ✦</div><div class="divider-line"></div></div>
+
+<section id="catalogo">
+  <div class="section-header">
+    <p class="section-eyebrow">Colección</p>
+    <h2 class="section-title">Nuestros <em>Perfumes</em></h2>
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('todos',this)">Todos</button>
+    <button class="filter-btn" onclick="filterProducts('hombre',this)">Hombre</button>
+    <button class="filter-btn" onclick="filterProducts('mujer',this)">Mujer</button>
+    <button class="filter-btn" onclick="filterProducts('unisex',this)">Unisex</button>
+  </div>
+  <div class="product-grid" id="productGrid">
+    <div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--gray-light)">
+      <div class="spinner" style="width:24px;height:24px;border-width:2px;display:inline-block;margin-bottom:1rem"></div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem">Cargando productos...</p>
+    </div>
+  </div>
+</section>
+
+<section id="pedidos">
+  <div class="section-header">
+    <p class="section-eyebrow">Historial</p>
+    <h2 class="section-title">Mis <em>Pedidos</em></h2>
+  </div>
+  <div style="display:flex;gap:1rem;margin-bottom:2rem;align-items:flex-end;flex-wrap:wrap">
+    <div class="form-group" style="margin:0;flex:1;min-width:220px">
+      <label>Buscar por correo electrónico</label>
+      <input type="email" id="emailBuscar" placeholder="tu@correo.com">
+    </div>
+    <button class="btn-primary" style="padding:.7rem 1.8rem" onclick="buscarPedidos()">Buscar Pedidos</button>
+  </div>
+  <div class="orders-table-wrap">
+    <table>
+      <thead><tr><th>Número</th><th>Fecha</th><th>Productos</th><th>Total</th><th>Estado</th></tr></thead>
+      <tbody id="ordersBody"><tr><td colspan="5" style="text-align:center;color:var(--gray-light);padding:3rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem">Ingresa tu correo para ver tus pedidos.</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="label">Nuestra Historia</p>
+      <h2>Pasión por la <em>perfumería</em> artesanal</h2>
+      <p>En Avero Perfums creemos que cada fragancia es una obra de arte capaz de evocar emociones, recuerdos y momentos únicos.</p>
+      <p>Desde notas florales y amaderadas hasta fragancias orientales y acuáticas, nuestra colección está pensada para quienes aprecian la sofisticación y la calidad en cada detalle.</p>
+    </div>
+    <div class="about-visual">
+      <div class="about-tile"><div class="about-tile-num">200+</div><div class="about-tile-label">Fragancias</div></div>
+      <div class="about-tile"><div class="about-tile-num">12</div><div class="about-tile-label">Años de exp.</div></div>
+      <div class="about-tile"><div class="about-tile-num">50+</div><div class="about-tile-label">Marcas exclusivas</div></div>
+      <div class="about-tile"><div class="about-tile-num">5K+</div><div class="about-tile-label">Clientes felices</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <span class="logo">Avero <span>Perfums</span></span>
+    <p>Fragancias únicas para momentos inolvidables.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navegación</h4>
+    <ul><li><a href="#inicio">Inicio</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#pedidos">Pedidos</a></li><li><a href="#nosotros">Nosotros</a></li></ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contacto</h4>
+    <ul><li><a href="#">contacto@averoperfums.com</a></li><li><a href="#">+52 (341) 000-0000</a></li><li><a href="#">Ciudad Guzmán, Jalisco</a></li></ul>
+  </div>
+</footer>
+<div class="footer-bottom"><p>© 2025 Avero Perfums — Todos los derechos reservados</p></div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header"><h2>Tu Carrito</h2><button class="close-btn" onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty"><p>Tu carrito está vacío</p><span style="font-size:.75rem;color:var(--gray)">Agrega perfumes desde el catálogo</span></div></div>
+  <div class="cart-footer">
+    <div class="cart-total-row"><span class="cart-total-label">Total</span><span class="cart-total-val" id="cartTotal">$0.00</span></div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceder al Pago ✦</button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-header"><h2>Finalizar Pedido</h2><button class="close-btn" onclick="closeCheckout()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-section">
+        <div class="form-section-title">Datos Personales</div>
+        <div class="form-row">
+          <div class="form-group"><label>Nombre</label><input type="text" id="fname" placeholder="Tu nombre"></div>
+          <div class="form-group"><label>Apellido</label><input type="text" id="lname" placeholder="Tu apellido"></div>
+        </div>
+        <div class="form-group"><label>Correo Electrónico</label><input type="email" id="femail" placeholder="correo@ejemplo.com"></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" id="fphone" placeholder="+52 (000) 000-0000"></div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">Dirección de Envío</div>
+        <div class="form-group"><label>Calle y Número</label><input type="text" id="fstreet" placeholder="Av. Juárez 123"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Ciudad</label><input type="text" id="fcity" placeholder="Ciudad Guzmán"></div>
+          <div class="form-group"><label>Estado</label><input type="text" id="fstate" placeholder="Jalisco"></div>
+        </div>
+        <div class="form-group"><label>Código Postal</label><input type="text" id="fzip" placeholder="49000"></div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">Método de Pago</div>
+        <div class="form-group"><label>Forma de pago</label>
+          <select id="fpayment">
+            <option value="">Selecciona una opción</option>
+            <option value="tarjeta">Tarjeta de crédito / débito</option>
+            <option value="transferencia">Transferencia bancaria</option>
+            <option value="efectivo">Efectivo contra entrega</option>
+            <option value="oxxo">Pago en OXXO</option>
+          </select>
+        </div>
+      </div>
+      <div class="order-summary" id="orderSummaryBlock"></div>
+      <button class="place-order-btn" id="placeOrderBtn" onclick="placeOrder()">Confirmar Pedido ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-body">
+      <div class="success-modal">
+        <div class="success-icon"></div>
+        <h2>¡Pedido Confirmado!</h2>
+        <span class="order-number" id="orderNumDisplay"></span>
+        <p>Gracias por tu compra. Recibirás una confirmación con los detalles de tu envío.</p>
+        <br>
+        <button class="btn-primary" style="width:100%" onclick="closeSuccess()">Ver Mis Pedidos</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div><p>Procesando...</p></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── CONFIG ──────────────────────────────────────────
+// Cambia esta URL por la de tu servidor en producción:
+// const API = 'https://tudominio.com/api';
+const API = '/api';
+
+// ─── ID de sesión único por navegador ────────────────
+let SESSION_ID = localStorage.getItem('avero_session');
+if (!SESSION_ID) {
+  SESSION_ID = 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2,9);
+  localStorage.setItem('avero_session', SESSION_ID);
+}
+
+// ─── Estado local ─────────────────────────────────────
+let cartItems = [];
+let allProducts = [];
+
+// ─── Helpers ─────────────────────────────────────────
+const $ = id => document.getElementById(id);
+const scrollTo = id => document.getElementById(id).scrollIntoView({ behavior:'smooth' });
+
+function showLoading(){ $('loadingOverlay').classList.add('show'); }
+function hideLoading(){ $('loadingOverlay').classList.remove('show'); }
+
+function showToast(msg, isError=false){
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError?' error':'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+async function apiFetch(path, opts={}){
+  const res = await fetch(API + path, {
+    headers:{ 'Content-Type':'application/json', ...opts.headers },
+    ...opts
+  });
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error || 'Error del servidor');
+  return data;
+}
+
+// ─── PRODUCTOS ────────────────────────────────────────
+async function loadProducts(categoria='todos'){
+  const grid = $('productGrid');
+  grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--gray-light)">
+    <div class="spinner" style="width:24px;height:24px;border-width:2px;display:inline-block;margin-bottom:1rem"></div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem">Cargando productos...</p></div>`;
+  try {
+    const url = categoria === 'todos' ? '/productos' : `/productos?categoria=${categoria}`;
+    const data = await apiFetch(url);
+    allProducts = data.productos;
+    renderProducts(allProducts);
+  } catch(err){
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--gray-light)">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem">No se pudieron cargar los productos.</p>
+      <p style="font-size:.75rem;margin-top:.5rem">${err.message}</p></div>`;
+  }
+}
+
+function renderProducts(products){
+  const grid = $('productGrid');
+  if(!products.length){
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--gray-light)">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem">Sin productos en esta categoría.</p></div>`;
+    return;
+  }
+  grid.innerHTML = products.map(p => {
+    const sinStock = p.stock <= 0;
+    return `
+    <div class="product-card">
+      ${p.badge?`<div class="badge">${p.badge}</div>`:''}
+      ${sinStock?`<div class="stock-out">Agotado</div>`:''}
+      <div class="product-img-placeholder">
+        ${p.imagen_url
+          ? `<img src="${p.imagen_url}" alt="${p.nombre}" style="width:100%;height:100%;object-fit:cover">`
+          : `<div class="perfume-icon"></div>
+             <span style="font-size:.62rem;letter-spacing:.2em;color:var(--gold-dark);text-transform:uppercase">${p.categoria}</span>`
+        }
+      </div>
+      <div class="product-overlay">
+        <button class="btn-outline" onclick="addToCart(${p.id})" ${sinStock?'disabled':''}>+ Agregar</button>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.marca}</div>
+        <div class="product-name">${p.nombre}</div>
+        <div class="product-notes">${p.notas||''}</div>
+        <div class="product-footer">
+          <div class="product-price">$${Number(p.precio).toLocaleString('es-MX')}</div>
+          <button class="add-cart" onclick="addToCart(${p.id})" ${sinStock?'disabled':''}>
+            ${sinStock?'Agotado':'+ Carrito'}
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterProducts(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  loadProducts(cat);
+}
+
+// ─── CARRITO ──────────────────────────────────────────
+async function loadCart(){
+  try {
+    const data = await apiFetch(`/carrito/${SESSION_ID}`);
+    cartItems = data.items;
+    renderCart(data.items, data.total);
+  } catch(err){ console.warn('Error carrito:', err.message); }
+}
+
+function renderCart(items, total){
+  const count = items.reduce((s,i)=>s+i.cantidad,0);
+  $('cartCount').textContent = count;
+  $('cartTotal').textContent = '$' + Number(total).toLocaleString('es-MX',{minimumFractionDigits:2});
+  const el = $('cartItems');
+  if(!items.length){
+    el.innerHTML = `<div class="cart-empty"><p>Tu carrito está vacío</p>
+      <span style="font-size:.75rem;color:var(--gray)">Agrega perfumes desde el catálogo</span></div>`;
+    return;
+  }
+  el.innerHTML = items.map(i=>`
+    <div class="cart-item">
+      <div class="cart-item-img"><div class="perfume-icon" style="width:35px;height:55px;transform:scale(.8)"></div></div>
+      <div class="cart-item-details">
+        <div class="cart-item-brand">${i.marca}</div>
+        <div class="cart-item-name">${i.nombre}</div>
+        <div class="cart-item-row">
+          <div class="cart-item-price">$${Number(i.subtotal).toLocaleString('es-MX')}</div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(${i.id},${i.cantidad-1})">−</button>
+            <span class="qty-val">${i.cantidad}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id},${i.cantidad+1})">+</button>
+          </div>
+        </div>
+        <button class="remove-item" onclick="removeItem(${i.id})">Eliminar</button>
+      </div>
+    </div>`).join('');
+}
+
+async function addToCart(productoId){
+  try {
+    await apiFetch('/carrito', {
+      method:'POST',
+      body: JSON.stringify({ sesion_id: SESSION_ID, producto_id: productoId, cantidad:1 })
+    });
+    await loadCart();
+    const p = allProducts.find(x=>x.id===productoId);
+    showToast(`${p?.nombre||'Producto'} agregado al carrito`);
+  } catch(err){ showToast(err.message, true); }
+}
+
+async function changeQty(itemId, newQty){
+  try {
+    await apiFetch(`/carrito/${itemId}`, {
+      method:'PUT',
+      body: JSON.stringify({ cantidad: newQty })
+    });
+    await loadCart();
+  } catch(err){ showToast(err.message, true); }
+}
+
+async function removeItem(itemId){
+  try {
+    await apiFetch(`/carrito/${itemId}`, { method:'DELETE' });
+    await loadCart();
+  } catch(err){ showToast(err.message, true); }
+}
+
+function toggleCart(){
+  $('cartPanel').classList.toggle('open');
+  $('cartOverlay').classList.toggle('open');
+}
+
+// ─── CHECKOUT ─────────────────────────────────────────
+function openCheckout(){
+  if(!cartItems.length){ showToast('Tu carrito está vacío', true); return; }
+  toggleCart();
+  const envio = Number($('cartTotal').textContent.replace(/[^0-9.]/g,'')) > 3000 ? 0 : 150;
+  const subtotalNum = cartItems.reduce((s,i)=>s+Number(i.subtotal),0);
+  $('orderSummaryBlock').innerHTML =
+    cartItems.map(i=>`<div class="order-summary-item"><span>${i.nombre} ×${i.cantidad}</span>
+      <span>$${Number(i.subtotal).toLocaleString('es-MX')}</span></div>`).join('') +
+    `<div class="order-summary-item"><span>Envío</span><span>${envio===0?'Gratis':'$150'}</span></div>
+     <div class="order-summary-item total"><span>Total</span>
+       <span>$${(subtotalNum+envio).toLocaleString('es-MX',{minimumFractionDigits:2})}</span></div>`;
+  $('checkoutModal').classList.add('open');
+}
+
+function closeCheckout(){ $('checkoutModal').classList.remove('open'); }
+
+async function placeOrder(){
+  const fname   = $('fname').value.trim();
+  const lname   = $('lname').value.trim();
+  const email   = $('femail').value.trim();
+  const phone   = $('fphone').value.trim();
+  const street  = $('fstreet').value.trim();
+  const city    = $('fcity').value.trim();
+  const state   = $('fstate').value.trim();
+  const zip     = $('fzip').value.trim();
+  const payment = $('fpayment').value;
+
+  if(!fname||!email||!payment){
+    showToast('Completa nombre, correo y método de pago', true); return;
+  }
+
+  const btn = $('placeOrderBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Procesando...';
+  showLoading();
+
+  try {
+    const data = await apiFetch('/pedidos', {
+      method:'POST',
+      body: JSON.stringify({
+        sesion_id: SESSION_ID,
+        nombre_cliente: fname, apellido_cliente: lname,
+        email_cliente: email, telefono: phone,
+        calle: street, ciudad: city, estado: state, codigo_postal: zip,
+        metodo_pago: payment
+      })
+    });
+    closeCheckout();
+    $('orderNumDisplay').textContent = 'Pedido ' + data.numero_orden;
+    $('successModal').classList.add('open');
+    await loadCart();
+  } catch(err){
+    showToast(err.message, true);
+  } finally {
+    hideLoading();
+    btn.disabled = false;
+    btn.textContent = 'Confirmar Pedido ✦';
+  }
+}
+
+function closeSuccess(){
+  $('successModal').classList.remove('open');
+  // Guardar email para auto-buscar pedidos
+  const email = $('femail').value.trim();
+  if(email){ $('emailBuscar').value = email; buscarPedidos(); }
+  scrollTo('pedidos');
+}
+
+// ─── PEDIDOS ──────────────────────────────────────────
+async function buscarPedidos(){
+  const email = $('emailBuscar').value.trim();
+  if(!email){ showToast('Ingresa tu correo electrónico', true); return; }
+  const tbody = $('ordersBody');
+  tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--gray-light)">
+    <div class="spinner" style="display:inline-block;width:18px;height:18px;border-width:2px"></div></td></tr>`;
+  try {
+    const data = await apiFetch(`/pedidos/cliente/${encodeURIComponent(email)}`);
+    if(!data.pedidos.length){
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--gray-light);padding:2.5rem;
+        font-family:'Cormorant Garamond',serif;font-size:1.1rem">No se encontraron pedidos para este correo.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = data.pedidos.map(o=>`
+      <tr>
+        <td style="color:var(--gold);font-family:'Cormorant Garamond',serif">${o.numero_orden}</td>
+        <td>${new Date(o.creado_en).toLocaleDateString('es-MX')}</td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.productos||''}</td>
+        <td style="color:var(--gold-light)">$${Number(o.total).toLocaleString('es-MX',{minimumFractionDigits:2})}</td>
+        <td><span class="status ${o.estatus}">${o.estatus.replace('_',' ')}</span></td>
+      </tr>`).join('');
+  } catch(err){
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#e07070;padding:2rem">${err.message}</td></tr>`;
+  }
+}
+
+// ─── INIT ─────────────────────────────────────────────
+loadProducts();
+loadCart();
+</script>
+</body>
+</html>
